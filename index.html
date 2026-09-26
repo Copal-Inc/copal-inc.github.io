@@ -105,11 +105,15 @@
         team_h2:             'Las personas<br><em class="tagline-em">detrás del código.</em>',
         team_unam:           'Ingenieros UNAM',
         eithan_role:         'CTO',
-        eithan_bio:          'Ingeniero de Redes y Datos. Especialista en cloud, ciberseguridad y desarrollo de software. CCNA · AZ-900 · Presidente IEEE UNAM.',
+        eithan_bio:          'Ingeniero de Redes y Datos. Especialista en cloud, ciberseguridad y desarrollo de software. CCNA · AZ-900 · Estudios CCNP-Sec · Presidente IEEE UNAM.',
         cynthia_role:        'CFO',
         cynthia_bio:         'Ingeniera en Computación, UNAM. Especialista en análisis de datos, SQL y Power BI. Diplomado en Liderazgo, Planeación y Ejecución de la Estrategia.',
         ale_role:            'CMO - CHRO',
         ale_bio:             'Ingeniero en Eléctrica y Electrónica. Especialista en marketing digital, desarrollo organizacional, comunicación interna y liderazgo transformacional. · Presidente de CNU UNAM.',
+        daniel_role:         'COO',
+        daniel_bio:          'Ingeniero en Computación, UNAM. Especialista en desarrollo de software, aseguramiento de calidad (QA) y liderazgo de equipos técnicos. IELTS B2 · Líder de Desarrollo Web CNU UNAM.',
+        leo_role:            'CIO',
+        leo_bio:             'Ingeniero en Computación, UNAM. Especialista en infraestructura de redes, seguridad de la información y administración de servidores Linux. CCNA · Estudios CCNP.',
         team_soon:           'Próximamente',
         contact_label:       'Contacto',
         contact_h2:          '¿Tienes un proyecto<br><em class="tagline-em">en mente?</em>',
@@ -198,11 +202,15 @@
         team_h2:             'The people<br><em class="tagline-em">behind the code.</em>',
         team_unam:           'UNAM Engineers',
         eithan_role:         'CTO',
-        eithan_bio:          'Networks & Data Engineer. Cloud, cybersecurity and software development specialist. CCNA · AZ-900 · IEEE UNAM President.',
+        eithan_bio:          'Networks & Data Engineer. Cloud, cybersecurity and software development specialist. CCNA · AZ-900 · CCNP-Sec Studies · IEEE UNAM President.',
         cynthia_role:        'CFO',
         cynthia_bio:         'Computer Science Engineer, UNAM. Data analyst specializing in SQL and Power BI. Diploma in Leadership, Planning and Strategy Execution.',
         ale_role:            'CMO - CHRO',
         ale_bio:             'Electrical & Electronic Engineer. Specialist in digital marketing, organizational development, internal communication and transformational leadership. · CNU UNAM President.',
+        daniel_role:         'COO',
+        daniel_bio:          'Computer Engineer, UNAM. Specialist in software development, quality assurance (QA) and technical team leadership. IELTS B2 · CNU UNAM Web Development Lead.',
+        leo_role:            'CIO',
+        leo_bio:             'Computer Engineer, UNAM. Specialist in network infrastructure, information security and Linux server administration. CCNA · CCNP Studies.',
         team_soon:           'Coming soon',
         contact_label:       'Contact',
         contact_h2:          'Have a project<br><em class="tagline-em">in mind?</em>',
@@ -904,7 +912,7 @@
         <h3 class="font-serif text-xl font-bold text-ivory mb-0.5">Eithan Treviño</h3>
         <p class="text-jade text-xs font-semibold tracking-wide mb-3" data-i18n="eithan_role">CTO</p>
         <p class="text-mid-gray text-sm leading-relaxed mb-5" data-i18n="eithan_bio">
-          Ingeniero de Redes y Datos. Especialista en cloud, ciberseguridad y desarrollo de software. CCNA · AZ-900 · Presidente IEEE UNAM.
+          Ingeniero de Redes y Datos. Especialista en cloud, ciberseguridad y desarrollo de software. CCNA · AZ-900 · Estudios CCNP-Sec · Presidente IEEE UNAM.
         </p>
         <div class="flex items-center gap-3">
           <a href="https://linkedin.com/in/eithan-trevino" target="_blank" rel="noopener" class="text-mid-gray hover:text-jade transition-colors" aria-label="LinkedIn">
@@ -951,20 +959,38 @@
         </div>
       </div>
 
-      <!-- Last 2 placeholders — centered row -->
+      <!-- Last 2 cards — centered row -->
       <div class="col-span-1 sm:col-span-2 lg:col-span-3 last-row-center" data-aos="fade-up" data-aos-delay="220">
-        <div class="team-placeholder rounded-2xl p-7 flex flex-col items-center justify-center text-center min-h-[220px]">
-          <div class="w-16 h-16 rounded-full border-2 border-dashed border-jade/20 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-jade/25" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+        <!-- Daniel — real card -->
+        <div class="team-card rounded-2xl p-7">
+          <img src="img/team/daniel_garcia.jpeg" alt="Daniel García"
+               class="w-16 h-16 rounded-full object-cover border-2 border-jade/30 mb-4">
+          <h3 class="font-serif text-xl font-bold text-ivory mb-0.5">Daniel García</h3>
+          <p class="text-jade text-xs font-semibold tracking-wide mb-3" data-i18n="daniel_role">COO</p>
+          <p class="text-mid-gray text-sm leading-relaxed mb-5" data-i18n="daniel_bio">
+            Ingeniero en Computación, UNAM. Especialista en desarrollo de software, aseguramiento de calidad (QA) y liderazgo de equipos técnicos. IELTS B2 · Líder de Desarrollo Web CNU UNAM.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.linkedin.com/in/gerardo-daniel-garc%C3%ADa-cerda-ab8723377/" target="_blank" rel="noopener" class="text-mid-gray hover:text-jade transition-colors" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
           </div>
-          <p class="text-mid-gray/35 text-sm font-medium font-serif italic" data-i18n="team_soon">Próximamente</p>
         </div>
 
-        <div class="team-placeholder rounded-2xl p-7 flex flex-col items-center justify-center text-center min-h-[220px]">
-          <div class="w-16 h-16 rounded-full border-2 border-dashed border-jade/20 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-jade/25" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4"/></svg>
+        <!-- Leo — real card -->
+        <div class="team-card rounded-2xl p-7">
+          <img src="img/team/leonardo_castillo.jpeg" alt="Leonardo Castillo"
+               class="w-16 h-16 rounded-full object-cover border-2 border-jade/30 mb-4">
+          <h3 class="font-serif text-xl font-bold text-ivory mb-0.5">Leonardo Castillo</h3>
+          <p class="text-jade text-xs font-semibold tracking-wide mb-3" data-i18n="leo_role">CIO</p>
+          <p class="text-mid-gray text-sm leading-relaxed mb-5" data-i18n="leo_bio">
+            Ingeniero en Computación, UNAM. Especialista en infraestructura de redes, seguridad de la información y administración de servidores Linux. CCNA · Estudios CCNP.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.linkedin.com/in/castillo-martinez-diego-leonardo-9070772b2/" target="_blank" rel="noopener" class="text-mid-gray hover:text-jade transition-colors" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
           </div>
-          <p class="text-mid-gray/35 text-sm font-medium font-serif italic" data-i18n="team_soon">Próximamente</p>
         </div>
       </div>
 
