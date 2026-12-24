@@ -288,6 +288,7 @@
 
   <style>
     html, body { overflow-x: hidden; }
+    body { background: #F5F0E6; }
     [x-cloak]  { display: none !important; }
 
     .dot-pattern {
@@ -295,6 +296,7 @@
       background-size: 28px 28px;
     }
     .tagline-em { font-style: italic; color: #7BC98A; }
+    .bg-ivory .tagline-em { color: #3A7A52; }
 
     /* ─── Falling leaves ─── */
     @keyframes leafFall {
@@ -493,17 +495,17 @@
 </head>
 
 <body
-  class="font-sans bg-ivory text-espresso antialiased"
+  class="font-sans text-espresso antialiased"
   x-data="{ mobileOpen: false, scrolled: false }"
   @scroll.window="scrolled = (window.scrollY > 60)"
 >
 
 <!-- ===== NAV ===== -->
 <nav
-  class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
+  class="fixed top-0 inset-x-0 z-50 px-6 lg:px-10 transition-all duration-300"
   :class="scrolled ? 'bg-espresso/95 backdrop-blur-md shadow-lg' : 'bg-transparent'"
 >
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16">
+  <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
 
     <a href="#" class="flex items-center gap-2.5 group">
       <img src="img/copal_tree.svg" alt="Copal Inc" class="h-8 transition-transform duration-300 group-hover:scale-105">
@@ -536,7 +538,7 @@
     x-transition:enter="transition ease-out duration-200"
     x-transition:enter-start="opacity-0 -translate-y-2"
     x-transition:enter-end="opacity-100 translate-y-0"
-    class="md:hidden border-t border-white/10 px-6 py-5 flex flex-col gap-4" style="background:rgba(15,20,27,0.98)"
+    class="md:hidden -mx-6 border-t border-white/10 px-6 py-5 flex flex-col gap-4" style="background:rgba(15,20,27,0.98)"
   >
     <a href="#servicios" @click="mobileOpen=false" class="text-mid-gray hover:text-jade font-medium" data-i18n="nav_services">Servicios</a>
     <a href="#proceso"   @click="mobileOpen=false" class="text-mid-gray hover:text-jade font-medium" data-i18n="nav_process">Proceso</a>
@@ -554,7 +556,7 @@
 
 
 <!-- ===== HERO ===== -->
-<section class="relative min-h-screen bg-espresso flex overflow-hidden dot-pattern">
+<section class="relative min-h-screen bg-espresso flex overflow-hidden dot-pattern px-6 lg:px-10">
 
   <div id="hero-leaves" class="absolute inset-0 pointer-events-none z-0"></div>
 
@@ -563,7 +565,7 @@
   <div class="absolute bottom-1/3 right-1/3 w-64 h-64 rounded-full pointer-events-none"
        style="background:radial-gradient(ellipse,rgba(122,74,46,.18) 0%,transparent 70%)"></div>
 
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-24 pb-16 relative z-10 w-full self-stretch flex flex-col">
+  <div class="max-w-7xl mx-auto pt-24 pb-16 relative z-10 w-full self-stretch flex flex-col">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 flex-1 items-center" style="min-height: calc(100vh - 6rem);">
 
       <!-- LEFT — text content -->
@@ -1014,11 +1016,11 @@
           Cuéntanos qué necesitas. Nos ponemos en contacto en menos de 24 horas para agendar una llamada.
         </p>
         <div class="flex flex-col gap-4">
-          <a href="mailto:contacto@gmail.com" class="inline-flex items-center gap-3 text-espresso hover:text-jade-deep transition-colors group">
+          <a href="mailto:contacto@copalinc.com" class="inline-flex items-center gap-3 text-espresso hover:text-jade-deep transition-colors group">
             <span class="w-10 h-10 bg-jade-pale rounded-full flex items-center justify-center group-hover:bg-jade-mist transition-colors flex-shrink-0">
               <svg class="w-4 h-4 text-jade-deep" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </span>
-            <span class="font-medium">contacto@gmail.com</span>
+            <span class="font-medium">contacto@copalinc.com</span>
           </a>
           <a href="https://instagram.com/copal.inc" target="_blank" rel="noopener" class="inline-flex items-center gap-3 text-espresso hover:text-jade-deep transition-colors group">
             <span class="w-10 h-10 bg-jade-pale rounded-full flex items-center justify-center group-hover:bg-jade-mist transition-colors flex-shrink-0">
@@ -1051,7 +1053,6 @@
         "
         class="flex flex-col gap-4"
         data-aos="fade-left"
-        novalidate
       >
         <!-- FormSubmit hidden config -->
         <input type="hidden" name="_captcha" value="false">
@@ -1096,7 +1097,8 @@
               class="bg-jade text-espresso font-semibold px-7 py-3.5 rounded-full btn-jade btn-cta-pulse w-full flex items-center justify-center gap-2.5 text-sm"
               :disabled="status === 'loading'"
               :class="status === 'loading' ? 'opacity-70 cursor-not-allowed' : ''">
-              <span x-text="status === 'loading' ? (window.i18n?.[window.currentLang]?.form_sending || 'Enviando...') : (window.i18n?.[window.currentLang]?.form_btn || 'Enviar mensaje')">Enviar mensaje</span>
+              <span x-show="status !== 'loading'" data-i18n="form_btn">Enviar mensaje</span>
+              <span x-show="status === 'loading'" x-cloak data-i18n="form_sending">Enviando...</span>
               <svg x-show="status !== 'loading'" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
               </svg>

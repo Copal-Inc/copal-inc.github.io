@@ -95,7 +95,7 @@ Busca en `index.html`:
 ```html
 action="https://formsubmit.co/ajax/contacto@copalinc.com"
 ```
-Reemplaza `contacto@gmail.com` con el email deseado.
+Reemplaza `contacto@copalinc.com` con el email deseado.
 
 ### Campos del formulario
 
@@ -173,6 +173,6 @@ Localiza `<!-- ===== SERVICES ===== -->` y edita el `data-i18n` key correspondie
 
 ## Contacto
 
-- **Email:** contacto@gmail.com
+- **Email:** contacto@copalinc.com
 - **Instagram:** [@copal.inc](https://instagram.com/copal.inc)
 - **LinkedIn:** [Eithan Treviño](https://linkedin.com/in/eithan-trevino)
