@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Copal Inc: software, redes y seguridad en CDMX</title>
-<meta name="description" content="Software a medida, infraestructura cloud, redes y ciberseguridad para startups y empresas en crecimiento. Ciudad de México.">
+<title>Copal Inc: transformación digital, desarrollo y consultoría</title>
+<meta name="description" content="Transformación digital, desarrollo de software y consultoría tecnológica para startups y empresas en crecimiento. Ciudad de México.">
 <meta property="og:title" content="Copal Inc">
-<meta property="og:description" content="Software a medida, infraestructura cloud, redes y ciberseguridad para startups y empresas en crecimiento. Ciudad de México.">
+<meta property="og:description" content="Transformación digital, desarrollo de software y consultoría tecnológica para startups y empresas en crecimiento. Ciudad de México.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://copalinc.com/">
-<meta name="theme-color" content="#EFA31D">
+<meta name="theme-color" content="#E4EACD">
 <link rel="icon" type="image/svg+xml" href="img/copal_tree.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --amber: #EFA31D;
-  --amber-light: #FFC65C;
+  --leaf: #E4EACD;
+  --leaf-bright: #C8D67F;
   --bark: #2B1809;
   --bark-soft: #5A4433;
   --olive: #5F6B1F;
@@ -46,7 +46,7 @@ p, dd { text-wrap: pretty; }
 .btn:disabled { opacity: .65; cursor: wait; }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 10; background: var(--amber); }
+.nav { position: sticky; top: 0; z-index: 10; background: var(--leaf); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
 .brand { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .mark { width: 2rem; height: 2.1rem; background: var(--bark); -webkit-mask: url(img/copal_tree.svg) center / contain no-repeat; mask: url(img/copal_tree.svg) center / contain no-repeat; }
@@ -59,11 +59,11 @@ p, dd { text-wrap: pretty; }
 .menu-btn { display: none; background: none; border: 2px solid var(--bark); border-radius: 4px; padding: .4rem .9rem; font-weight: 600; }
 
 /* Hero */
-.hero { background: var(--amber); padding: 0; overflow: hidden; }
+.hero { background: var(--leaf); padding: 0; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1.45fr 1fr; gap: 3rem; min-height: min(calc(100svh - 4rem), 50rem); }
 .hero-text { align-self: center; padding-block: 3rem; }
 h1 { white-space: pre-line; font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
-.hero-text p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 34ch; margin-block: 1.75rem 2.25rem; line-height: 1.4; }
+.hero-text p { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 40ch; margin-block: 1.75rem 2.25rem; line-height: 1.4; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem; }
 .link { font-weight: 600; }
 .tree { align-self: end; width: 100%; max-height: 42rem; }
@@ -72,9 +72,9 @@ h1 { white-space: pre-line; font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weigh
 
 /* Services */
 .groups { margin-top: clamp(2rem, 4vw, 3.5rem); }
-.group { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-block: 2.25rem; border-top: 2px solid var(--bark); }
+.group { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding-block: 2.25rem; border-top: 2px solid var(--bark); }
 .group h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -.02em; color: var(--olive); }
-.group dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
+.group dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; }
 dt { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; }
 dd, .steps p { color: var(--bark-soft); max-width: 42ch; }
 
@@ -91,22 +91,22 @@ dd, .steps p { color: var(--bark-soft); max-width: 42ch; }
 .about .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
 .about h2 { max-width: 9ch; }
 .about-text { max-width: 44rem; }
-.about-text .lead { font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.3; letter-spacing: -.015em; color: var(--amber-light); margin-bottom: 1.75rem; }
+.about-text .lead { font-size: clamp(1.4rem, 2.5vw, 2.1rem); line-height: 1.3; letter-spacing: -.015em; color: var(--leaf-bright); margin-bottom: 1.75rem; }
 .about-text p { font-size: 1.15rem; }
 .team { padding-top: 0; }
 .people { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5rem 1.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .people li { display: flex; flex-direction: column; }
 .people img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.05); }
 .people h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1rem; }
-.role { color: var(--amber-light); font-weight: 500; }
+.role { color: var(--leaf-bright); font-weight: 500; }
 .bio { font-size: 1rem; line-height: 1.45; margin-block: .75rem; color: #E6DCD3; }
 .social { display: flex; margin: auto 0 0 -.6rem; }
 .social a { padding: .6rem; }
-.social a:hover { color: var(--amber-light); }
+.social a:hover { color: var(--leaf-bright); }
 .social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
 /* Contact */
-.contact { background: var(--amber); }
+.contact { background: var(--leaf); }
 .contact .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem 5rem; }
 .contact h2 + p { font-size: 1.2rem; margin-block: 1.25rem 2rem; max-width: 32ch; }
 .direct a { display: block; width: fit-content; font-weight: 600; padding-block: .35rem; }
@@ -120,16 +120,16 @@ textarea { resize: vertical; }
 #form-ok { outline: none; }
 #form-ok h3 { font-size: 2rem; margin-bottom: .75rem; }
 
-footer { background: var(--amber); }
+footer { background: var(--leaf); }
 footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--bark); padding-block: 1.5rem; }
 
 @media (max-width: 62rem) {
-  .steps { grid-template-columns: 1fr 1fr; }
+  .steps, .group dl { grid-template-columns: 1fr 1fr; }
   .people { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 48rem) {
   .menu-btn { display: block; }
-  .nav nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--amber); flex-direction: column; align-items: flex-start; gap: 0; padding: .5rem 1.25rem 1.5rem; border-bottom: 2px solid var(--bark); }
+  .nav nav { display: none; position: absolute; inset: 100% 0 auto; background: var(--leaf); flex-direction: column; align-items: flex-start; gap: 0; padding: .5rem 1.25rem 1.5rem; border-bottom: 2px solid var(--bark); }
   .nav nav.open { display: flex; }
   .nav nav a { padding-block: .7rem; font-size: 1.25rem; }
   .lang { margin: .5rem 0 0 -.5rem; }
@@ -178,9 +178,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <h1 data-i18n="hero_h1">Software, redes y seguridad.
-Un solo equipo de ingeniería en CDMX.</h1>
-      <p data-i18n="hero_sub">Diseñamos, construimos y operamos sistemas a medida para startups y empresas en crecimiento.</p>
+      <h1 data-i18n="hero_h1">Transformación digital, desarrollo y consultoría.</h1>
+      <p data-i18n="hero_sub">Somos un equipo de ingeniería en CDMX. Digitalizamos procesos, construimos software a medida y te ayudamos a decidir qué tecnología necesitas.</p>
       <div class="actions">
         <a href="#contacto" class="btn" data-i18n="hero_cta">Cuéntanos tu proyecto</a>
         <a href="#servicios" class="link" data-i18n="hero_cta2">Ver servicios</a>
@@ -188,8 +187,8 @@ Un solo equipo de ingeniería en CDMX.</h1>
     </div>
     <svg class="tree" viewBox="60 0 560 700" aria-hidden="true">
   <g class="sway">
-  <path d="M326,90 C324,250 320,330 315,450 C312,530 308,600 303,720 L367,720 C362,600 358,530 355,450 C350,330 346,250 344,90 Z" fill="#4A2C14"/>
-  <g fill="none" stroke="#4A2C14" stroke-linecap="round">
+  <path d="M326,90 C324,250 320,330 315,450 C312,530 308,600 303,720 L367,720 C362,600 358,530 355,450 C350,330 346,250 344,90 Z" fill="#7D5C3C"/>
+  <g fill="none" stroke="#7D5C3C" stroke-linecap="round">
     <path d="M340,242 L437,170" stroke-width="14"/>
     <path d="M335,352 C310,330 260,290 231,275 C210,264 179,231 126,176" stroke-width="20"/>
     <path d="M248,284 L246,198" stroke-width="11"/>
@@ -199,7 +198,7 @@ Un solo equipo de ingeniería en CDMX.</h1>
     <path d="M448,374 L434,297" stroke-width="12"/>
     <path d="M474,350 C500,372 530,390 547,402" stroke-width="16"/>
   </g>
-  <g fill="#5F6B1F">
+  <g fill="#8B9A4A">
     <circle cx="336" cy="74" r="65"/>
     <circle cx="437" cy="170" r="47"/>
     <circle cx="126" cy="176" r="56"/>
@@ -221,41 +220,49 @@ Un solo equipo de ingeniería en CDMX.</h1>
     <h2 data-i18n="services_h2">Qué hacemos</h2>
     <div class="groups">
       <div class="group">
-        <h3 data-i18n="group_build">Construir</h3>
+        <h3 data-i18n="group_transform">Transformación digital</h3>
         <dl>
           <div>
-            <dt data-i18n="svc_software">Desarrollo de software</dt>
-            <dd data-i18n="svc_software_desc">Plataformas web, aplicaciones móviles y sistemas internos hechos a la medida de tu operación.</dd>
+            <dt data-i18n="svc_process">Digitalización de procesos</dt>
+            <dd data-i18n="svc_process_desc">Convertimos en sistemas lo que hoy resuelves con papel, hojas de cálculo o mensajes.</dd>
+          </div>
+          <div>
+            <dt data-i18n="svc_cloud">Infraestructura cloud</dt>
+            <dd data-i18n="svc_cloud_desc">Arquitectura, migración y despliegue en AWS, GCP o Azure.</dd>
+          </div>
+          <div>
+            <dt data-i18n="svc_training">Capacitación</dt>
+            <dd data-i18n="svc_training_desc">Talleres de programación, análisis de datos y herramientas digitales para tu equipo.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="group">
+        <h3 data-i18n="group_build">Desarrollo</h3>
+        <dl>
+          <div>
+            <dt data-i18n="svc_software">Software a medida</dt>
+            <dd data-i18n="svc_software_desc">Plataformas web, aplicaciones móviles y sistemas internos hechos para tu operación.</dd>
           </div>
           <div>
             <dt data-i18n="svc_ux">Diseño UX/UI</dt>
             <dd data-i18n="svc_ux_desc">Prototipos e interfaces que validamos contigo antes de programar.</dd>
           </div>
-        </dl>
-      </div>
-      <div class="group">
-        <h3 data-i18n="group_run">Operar y proteger</h3>
-        <dl>
-          <div>
-            <dt data-i18n="svc_cloud">Infraestructura cloud</dt>
-            <dd data-i18n="svc_cloud_desc">Arquitectura y despliegue en AWS, GCP o Azure.</dd>
-          </div>
-          <div>
-            <dt data-i18n="svc_security">Redes y ciberseguridad</dt>
-            <dd data-i18n="svc_security_desc">Auditorías de seguridad, configuración de redes y políticas de protección de datos.</dd>
-          </div>
           <div>
             <dt data-i18n="svc_support">Soporte y mantenimiento</dt>
-            <dd data-i18n="svc_support_desc">Monitoreo, corrección de errores y actualizaciones de seguridad después del lanzamiento.</dd>
+            <dd data-i18n="svc_support_desc">Monitoreo, corrección de errores y actualizaciones después del lanzamiento.</dd>
           </div>
         </dl>
       </div>
       <div class="group">
-        <h3 data-i18n="group_train">Capacitar</h3>
+        <h3 data-i18n="group_consult">Consultoría</h3>
         <dl>
           <div>
-            <dt data-i18n="svc_training">Capacitación en IT</dt>
-            <dd data-i18n="svc_training_desc">Talleres de programación, redes y análisis de datos para tu equipo, impartidos por nuestros ingenieros.</dd>
+            <dt data-i18n="svc_advice">Consultoría tecnológica</dt>
+            <dd data-i18n="svc_advice_desc">Revisamos tus sistemas y procesos, y te proponemos qué cambiar y en qué orden.</dd>
+          </div>
+          <div>
+            <dt data-i18n="svc_security">Ciberseguridad</dt>
+            <dd data-i18n="svc_security_desc">Auditorías de seguridad y políticas de protección de datos.</dd>
           </div>
         </dl>
       </div>
@@ -306,13 +313,13 @@ Un solo equipo de ingeniería en CDMX.</h1>
 <!-- ===== TEAM ===== -->
 <section id="equipo" class="dark team">
   <div class="wrap">
-    <h2 data-i18n="team_h2">Cinco ingenieros de la UNAM</h2>
+    <h2 data-i18n="team_h2">Cinco ingenier@s de la UNAM</h2>
     <ul class="people">
       <li>
         <img src="img/team/eithan_trevino.jpg" alt="Eithan Treviño" width="480" height="600" loading="lazy">
         <h3>Eithan Treviño</h3>
         <p class="role" data-i18n="eithan_role">Cloud y seguridad</p>
-        <p class="bio" data-i18n="eithan_bio">Redes, nube y desarrollo de software. CCNA y AZ-900. Presidente de IEEE UNAM.</p>
+        <p class="bio" data-i18n="eithan_bio">Nube, ciberseguridad y desarrollo de software. CCNA y AZ-900. Presidente de IEEE UNAM.</p>
         <div class="social">
           <a href="https://linkedin.com/in/eithan-trevino" target="_blank" rel="noopener" aria-label="LinkedIn: Eithan Treviño"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
           <a href="https://github.com/e1th4nUwU" target="_blank" rel="noopener" aria-label="GitHub: Eithan Treviño"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
@@ -349,8 +356,8 @@ Un solo equipo de ingeniería en CDMX.</h1>
       <li>
         <img src="img/team/leonardo_castillo.jpg" alt="Leonardo Castillo" width="480" height="600" loading="lazy">
         <h3>Leonardo Castillo</h3>
-        <p class="role" data-i18n="leo_role">Infraestructura y redes</p>
-        <p class="bio" data-i18n="leo_bio">Redes, seguridad de la información y servidores Linux. CCNA.</p>
+        <p class="role" data-i18n="leo_role">Infraestructura y servidores</p>
+        <p class="bio" data-i18n="leo_bio">Seguridad de la información y administración de servidores Linux. CCNA.</p>
         <div class="social">
           <a href="https://www.linkedin.com/in/castillo-martinez-diego-leonardo-9070772b2/" target="_blank" rel="noopener" aria-label="LinkedIn: Leonardo Castillo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         </div>
@@ -379,12 +386,14 @@ Un solo equipo de ingeniería en CDMX.</h1>
         <label><span data-i18n="f_service">Servicio (opcional)</span>
           <select name="servicio">
             <option value="" data-i18n="opt_none">Elige una opción</option>
-            <option value="software" data-i18n="opt_software">Desarrollo de software</option>
-            <option value="uxui" data-i18n="opt_uxui">Diseño UX/UI</option>
+            <option value="process" data-i18n="opt_process">Digitalización de procesos</option>
             <option value="cloud" data-i18n="opt_cloud">Infraestructura cloud</option>
-            <option value="soporte" data-i18n="opt_soporte">Soporte y mantenimiento</option>
-            <option value="seg" data-i18n="opt_seg">Redes y ciberseguridad</option>
-            <option value="cap" data-i18n="opt_cap">Capacitación en IT</option>
+            <option value="training" data-i18n="opt_training">Capacitación</option>
+            <option value="software" data-i18n="opt_software">Software a medida</option>
+            <option value="ux" data-i18n="opt_ux">Diseño UX/UI</option>
+            <option value="support" data-i18n="opt_support">Soporte y mantenimiento</option>
+            <option value="advice" data-i18n="opt_advice">Consultoría tecnológica</option>
+            <option value="security" data-i18n="opt_security">Ciberseguridad</option>
             <option value="otro" data-i18n="opt_otro">Otro / No sé aún</option>
           </select>
         </label>
@@ -409,21 +418,6 @@ Un solo equipo de ingeniería en CDMX.</h1>
 <script>
 // Spanish lives in the HTML; English lives here, keyed by data-i18n.
 const en = {
-    "group_build": "Build",
-    "svc_software": "Software development",
-    "svc_software_desc": "Web platforms, mobile apps and internal systems built around how you operate.",
-    "svc_ux": "UX/UI design",
-    "svc_ux_desc": "Prototypes and interfaces we validate with you before writing code.",
-    "group_run": "Run and protect",
-    "svc_cloud": "Cloud infrastructure",
-    "svc_cloud_desc": "Architecture and deployment on AWS, GCP or Azure.",
-    "svc_security": "Networks and cybersecurity",
-    "svc_security_desc": "Security audits, network configuration and data protection policies.",
-    "svc_support": "Support and maintenance",
-    "svc_support_desc": "Monitoring, bug fixes and security updates after launch.",
-    "group_train": "Train",
-    "svc_training": "IT training",
-    "svc_training_desc": "Programming, networking and data analysis workshops for your team, taught by our engineers.",
     "step1": "Discovery",
     "step1_desc": "We learn your business and your users. We define scope and a work plan.",
     "step2": "Design",
@@ -435,29 +429,23 @@ const en = {
     "step5": "Support",
     "step5_desc": "We stay on for monitoring, maintenance and technical support.",
     "eithan_role": "Cloud and security",
-    "eithan_bio": "Networks, cloud and software development. CCNA and AZ-900. President of IEEE UNAM.",
+    "eithan_bio": "Cloud, cybersecurity and software development. CCNA and AZ-900. President of IEEE UNAM.",
     "cynthia_role": "Finance and data",
     "cynthia_bio": "Data analysis with SQL and Power BI. Diploma in leadership and strategic planning.",
     "ale_role": "Marketing and organization",
     "ale_bio": "Digital marketing, organizational development and internal communication. President of CNU UNAM.",
     "daniel_role": "Development and quality",
     "daniel_bio": "Software development, QA and technical leadership. Web development lead at CNU UNAM.",
-    "leo_role": "Infrastructure and networks",
-    "leo_bio": "Networks, information security and Linux servers. CCNA.",
+    "leo_role": "Infrastructure and servers",
+    "leo_bio": "Information security and Linux server administration. CCNA.",
     "nav_services": "Services",
     "nav_process": "Process",
     "nav_about": "About",
     "nav_team": "Team",
     "opt_none": "Choose an option",
-    "opt_software": "Software development",
-    "opt_uxui": "UX/UI design",
-    "opt_cloud": "Cloud infrastructure",
-    "opt_soporte": "Support and maintenance",
-    "opt_seg": "Networks and cybersecurity",
-    "opt_cap": "IT training",
     "opt_otro": "Other / Not sure yet",
-    "hero_h1": "Software, networks and security.\nOne engineering team in Mexico City.",
-    "hero_sub": "We design, build and run custom systems for startups and growing companies.",
+    "hero_h1": "Digital transformation, development and consulting.",
+    "hero_sub": "We are an engineering team in Mexico City. We digitize processes, build custom software and help you decide which technology you need.",
     "hero_cta": "Tell us about your project",
     "hero_cta2": "See services",
     "services_h2": "What we do",
@@ -480,11 +468,38 @@ const en = {
     "menu": "Menu",
     "nav_contact": "Contact",
     "f_send": "Send message",
-    "f_error": "Your message could not be sent. Try again or write to contacto@copalinc.com."
+    "f_error": "Your message could not be sent. Try again or write to contacto@copalinc.com.",
+    "group_transform": "Digital transformation",
+    "svc_process": "Process digitization",
+    "svc_process_desc": "We turn what you now handle on paper, spreadsheets or chat into working systems.",
+    "opt_process": "Process digitization",
+    "svc_cloud": "Cloud infrastructure",
+    "svc_cloud_desc": "Architecture, migration and deployment on AWS, GCP or Azure.",
+    "opt_cloud": "Cloud infrastructure",
+    "svc_training": "Training",
+    "svc_training_desc": "Workshops on programming, data analysis and digital tools for your team.",
+    "opt_training": "Training",
+    "group_build": "Development",
+    "svc_software": "Custom software",
+    "svc_software_desc": "Web platforms, mobile apps and internal systems built around how you operate.",
+    "opt_software": "Custom software",
+    "svc_ux": "UX/UI design",
+    "svc_ux_desc": "Prototypes and interfaces we validate with you before writing code.",
+    "opt_ux": "UX/UI design",
+    "svc_support": "Support and maintenance",
+    "svc_support_desc": "Monitoring, bug fixes and updates after launch.",
+    "opt_support": "Support and maintenance",
+    "group_consult": "Consulting",
+    "svc_advice": "Technology consulting",
+    "svc_advice_desc": "We review your systems and processes and propose what to change, and in what order.",
+    "opt_advice": "Technology consulting",
+    "svc_security": "Cybersecurity",
+    "svc_security_desc": "Security audits and data protection policies.",
+    "opt_security": "Cybersecurity"
   };
 const strings = {
   es: { title: document.title, sending: 'Enviando...' },
-  en: { title: 'Copal Inc: software, networks and security in Mexico City', sending: 'Sending...' }
+  en: { title: 'Copal Inc: digital transformation, development and consulting', sending: 'Sending...' }
 };
 const nodes = [...document.querySelectorAll('[data-i18n]')];
 const es = Object.fromEntries(nodes.map(n => [n.dataset.i18n, n.textContent]));

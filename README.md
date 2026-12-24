@@ -1,6 +1,6 @@
 # Copal Inc — Website
 
-Sitio web corporativo de **Copal Inc**, una empresa de desarrollo de software a medida con sede en Ciudad de México. Construido como un único archivo HTML estático, desplegado en GitHub Pages con dominio personalizado.
+Sitio web corporativo de **Copal Inc**, una empresa de transformación digital, desarrollo y consultoría con sede en Ciudad de México. Construido como un único archivo HTML estático, desplegado en GitHub Pages con dominio personalizado.
 
 ---
 
@@ -32,7 +32,7 @@ website/
 ## Secciones del sitio
 
 1. **Hero**: promesa principal y árbol
-2. **Servicios**: Construir, Operar y proteger, Capacitar
+2. **Servicios**: Transformación digital, Desarrollo, Consultoría
 3. **Proceso**: 5 pasos
 4. **Nosotros**: origen del nombre
 5. **Equipo**
