@@ -8,12 +8,9 @@ Sitio web corporativo de **Copal Inc**, una empresa de desarrollo de software a 
 
 | Herramienta | Uso |
 |---|---|
-| HTML5 + CSS3 | Estructura y estilos base |
-| [Tailwind CSS](https://tailwindcss.com) (CDN) | Utilidades de diseño y layout |
-| [Alpine.js](https://alpinejs.dev) | Navegación móvil y estado del formulario |
-| [AOS](https://michaelosajetz.com/aos/) | Animaciones al hacer scroll |
+| HTML5 + CSS3 + JavaScript | Todo el sitio, sin frameworks ni build |
 | [FormSubmit.co](https://formsubmit.co) | Envío del formulario de contacto sin backend |
-| Google Fonts | Playfair Display + Inter |
+| Google Fonts | Familjen Grotesk |
 | GitHub Pages | Hosting estático |
 
 ---
@@ -22,60 +19,32 @@ Sitio web corporativo de **Copal Inc**, una empresa de desarrollo de software a 
 
 ```
 website/
-├── index.html        # Todo el sitio (HTML + CSS inline + JS)
-├── copal_logo.png    # Logo y favicon
-├── CNAME             # Dominio personalizado: copalinc.com
-└── README.md         # Este archivo
+├── index.html           # Todo el sitio (HTML + CSS + JS)
+├── img/copal_tree.svg   # Logo y favicon
+├── img/copal_logo.png   # Logo original
+├── img/team/            # Fotos del equipo (480×600, JPG)
+├── CNAME                # Dominio personalizado: copalinc.com
+└── README.md
 ```
 
 ---
 
 ## Secciones del sitio
 
-1. **Hero** — Headline principal con árbol SVG animado y hojas cayendo
-2. **Servicios** — 5 tarjetas de servicios (Software, UX/UI, Cloud, Soporte, Ciberseguridad)
-3. **Por qué Copal** — 4 diferenciadores con contadores animados
-4. **Proceso** — Timeline de 5 pasos con líneas animadas al scroll
-5. **Equipo** — Tarjetas del equipo con placeholders para futuros miembros
-6. **Contacto** — Formulario AJAX + datos de contacto
+1. **Hero**: promesa principal y árbol
+2. **Servicios**: Construir, Operar y proteger, Capacitar
+3. **Proceso**: 5 pasos
+4. **Nosotros**: origen del nombre
+5. **Equipo**
+6. **Contacto**: formulario y datos
 
 ---
 
 ## Bilingüe (ES / EN)
 
-El sitio detecta automáticamente el idioma del navegador del visitante:
+El idioma inicial es inglés si el navegador está en inglés y español en cualquier otro caso. Al usar el toggle **ES / EN**, la preferencia se guarda en `localStorage` (`copal-lang`).
 
-- **Español** → visitantes con cualquier idioma que no sea inglés (defecto)
-- **Inglés** → visitantes con `navigator.language` que empiece con `en`
-
-La preferencia se guarda en `localStorage` con la clave `copal-lang`. El usuario también puede cambiar el idioma manualmente con el toggle **ES | EN** en la barra de navegación.
-
-### Cómo agregar/editar traducciones
-
-Todas las traducciones están en el objeto `i18n` al inicio del `<head>` en `index.html`:
-
-```javascript
-const i18n = {
-  es: {
-    nav_services: 'Servicios',
-    hero_h1: 'Del concepto<br>al producto,...',
-    // ...
-  },
-  en: {
-    nav_services: 'Services',
-    hero_h1: 'From concept<br>to product,...',
-    // ...
-  }
-};
-```
-
-En el HTML, los elementos usan atributos `data-i18n`:
-
-| Atributo | Uso |
-|---|---|
-| `data-i18n="key"` | Actualiza `textContent` del elemento |
-| `data-i18n-html="key"` | Actualiza `innerHTML` (para contenido con etiquetas HTML) |
-| `data-i18n-placeholder="key"` | Actualiza el `placeholder` de inputs |
+Para editar un texto, cambia el español directamente en el HTML y el inglés en el objeto `en` al final de `index.html`, con la misma clave que el atributo `data-i18n`.
 
 ---
 
@@ -91,11 +60,7 @@ El formulario usa **[FormSubmit.co](https://formsubmit.co)**, un servicio gratui
 
 ### Cambiar el email de destino
 
-Busca en `index.html`:
-```html
-action="https://formsubmit.co/ajax/contacto@copalinc.com"
-```
-Reemplaza `contacto@copalinc.com` con el email deseado.
+Busca `contacto@copalinc.com` en `index.html` y reemplaza todas las apariciones.
 
 ### Campos del formulario
 
@@ -151,23 +116,11 @@ El sitio se despliega automáticamente en cada push a la rama `main`.
 
 ### Agregar un miembro del equipo
 
-1. Localiza la sección `<!-- ===== TEAM ===== -->` en `index.html`
-2. Reemplaza uno de los bloques `team-placeholder` con una `team-card` real:
-
-```html
-<div class="team-card rounded-2xl p-7" data-aos="fade-up">
-  <img src="URL_FOTO" alt="Nombre Apellido"
-       class="w-16 h-16 rounded-full object-cover border-2 border-jade/30 mb-4">
-  <h3 class="font-serif text-xl font-bold text-ivory mb-0.5">Nombre Apellido</h3>
-  <p class="text-jade text-xs font-semibold tracking-wide mb-3">Rol</p>
-  <p class="text-mid-gray text-sm leading-relaxed mb-5">Bio corta del miembro.</p>
-  <!-- social links opcionales -->
-</div>
-```
+Duplica un `<li>` dentro de `<ul class="people">` en `index.html`, cambia las claves `data-i18n` y agrega su traducción en `en`. La foto debe ser vertical 4:5 (480×600), con la cara centrada; el CSS la pasa a blanco y negro.
 
 ### Modificar servicios
 
-Localiza `<!-- ===== SERVICES ===== -->` y edita el `data-i18n` key correspondiente en el objeto `i18n` para reflejar el cambio en ambos idiomas.
+Edita la sección `<!-- ===== SERVICES ===== -->` y las claves `svc_*` del objeto `en`.
 
 ---
 
