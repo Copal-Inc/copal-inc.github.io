@@ -335,10 +335,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-
 <!-- ===== ABOUT ===== -->
 <section id="nosotros" class="dark about">
   <div class="wrap">
-    <h2 data-i18n="about_h2">Quiénes somos</h2>
+    <h2 data-i18n="about_h2">Por qué nos llamamos Copal</h2>
     <div class="about-text">
-      <p class="lead" data-i18n="about_p1">Nos conocimos en la UNAM y hoy trabajamos juntos en Copal.</p>
-      <p data-i18n="about_p2">Hablas directo con quien construye tu sistema, sin intermediarios. Si algo no te conviene, te lo decimos y te ofrecemos una mejor solución.</p>
+      <p class="lead" data-i18n="about_p1">El copal es la resina aromática de árboles nativos de México. Se quema en ofrendas desde tiempos prehispánicos y todavía se recolecta a mano, corte por corte.</p>
+      <p data-i18n="about_p2">Tomamos el nombre porque somos un equipo mexicano y nos gusta trabajar así, con oficio y paciencia. Quien diseña tu sistema trabaja directamente con quien lo va a operar y proteger.</p>
     </div>
   </div>
 </section>
@@ -483,9 +483,9 @@ const en = {
     "hero_cta2": "See services",
     "services_h2": "What we do",
     "process_h2": "How we work",
-    "about_h2": "Who we are",
-    "about_p1": "We met at UNAM and now we work together at Copal.",
-    "about_p2": "You talk directly with the people building your system, with no intermediaries. If something is not right for you, we tell you and offer a better solution.",
+    "about_h2": "Why we are called Copal",
+    "about_p1": "Copal is the aromatic resin of trees native to Mexico. It has been burned in offerings since pre-Hispanic times and is still harvested by hand, cut by cut.",
+    "about_p2": "We took the name because we are a Mexican team and we like to work that way, with craft and patience. The people who design your system work directly with the people who will run and protect it.",
     "team_h2": "Five engineers from UNAM",
     "contact_h2": "Tell us what you need",
     "contact_sub": "We reply within 24 business hours to schedule a call.",
@@ -587,7 +587,7 @@ const hero = document.querySelector('.hero');
 const canopy = [...hero.querySelectorAll('.tree circle')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let heroVisible = true;
-let lastLeaf = 0;
+const lastLeaf = {};
 new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(hero);
 
 function dropLeaf(parent, x, y, fall) {
@@ -613,15 +613,22 @@ function dropFromTree() {
   const y = box.top - origin.top + box.height * .7;
   dropLeaf(hero, box.left - origin.left + Math.random() * box.width, y, hero.offsetHeight - y + 30);
 }
-function throttled(gap, fn) {
+function throttled(source, gap, fn) {
   const now = performance.now();
-  if (now - lastLeaf < gap) return;
-  lastLeaf = now;
+  if (now - (lastLeaf[source] ?? -Infinity) < gap) return;
+  lastLeaf[source] = now;
   fn();
 }
 setInterval(dropFromTree, 1400);
-addEventListener('scroll', () => throttled(90, dropFromTree), { passive: true });
-addEventListener('pointermove', e => throttled(110, () => dropLeaf(document.body, e.clientX, e.clientY, 140 + Math.random() * 120)));
+addEventListener('scroll', () => throttled('tree', 90, dropFromTree), { passive: true });
+function dropFromPointer(x, y) {
+  throttled('pointer', 110, () => dropLeaf(document.body, x, y, 140 + Math.random() * 120));
+}
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch') dropFromPointer(e.clientX, e.clientY); });
+// Browsers cancel pointer events once a finger starts scrolling; touchmove keeps firing.
+for (const type of ['touchstart', 'touchmove']) {
+  addEventListener(type, e => dropFromPointer(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+}
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
