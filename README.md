@@ -35,7 +35,7 @@ website/
 2. **Servicios**: Transformación digital, Desarrollo, Consultoría
 3. **Proyectos**: casos sin nombre de cliente ni enlaces
 4. **Proceso**: 5 pasos
-5. **Nosotros**: quiénes son y cómo trabajan
+5. **Nosotros**: origen del nombre
 6. **Equipo**
 7. **Contacto**: formulario y datos
 
