@@ -59,7 +59,9 @@ p, dd { text-wrap: pretty; }
 .menu-btn { display: none; background: none; border: 2px solid var(--bark); border-radius: 4px; padding: .4rem .9rem; font-weight: 600; }
 
 /* Hero */
-.hero { background: var(--leaf); padding: 0; overflow: hidden; }
+.hero { position: relative; isolation: isolate; background: var(--leaf); padding: 0; overflow: hidden; }
+.leaf { position: absolute; z-index: -1; border-radius: 50% 5%; background: #8B9A4A; pointer-events: none; }
+.leaf.cursor { position: fixed; z-index: 5; }
 .hero .wrap { display: grid; grid-template-columns: 1.45fr 1fr; gap: 3rem; min-height: min(calc(100svh - 4rem), 50rem); }
 .hero-text { align-self: center; padding-block: 3rem; }
 h1 { white-space: pre-line; font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
@@ -537,6 +539,47 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(fals
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
 });
+
+// Leaves fall from the tree on their own and on scroll (hero), and from the pointer anywhere on the page.
+const hero = document.querySelector('.hero');
+const canopy = [...hero.querySelectorAll('.tree circle')];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let heroVisible = true;
+let lastLeaf = 0;
+new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(hero);
+
+function dropLeaf(parent, x, y, fall) {
+  if (calm.matches || document.hidden || document.querySelectorAll('.leaf').length >= 30) return;
+  const leaf = document.createElement('span');
+  const size = 9 + Math.random() * 9;
+  const drift = Math.random() * 160 - 80;
+  const spin = Math.random() * 540 - 270;
+  leaf.className = parent === hero ? 'leaf' : 'leaf cursor';
+  leaf.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size * 1.5}px`;
+  parent.append(leaf);
+  leaf.animate([
+    { transform: 'none', opacity: 0 },
+    { opacity: .85, offset: .08 },
+    { transform: `translate(${drift}px, ${fall * .5}px) rotate(${spin * .5}deg)`, opacity: .85, offset: .5 },
+    { transform: `translate(${drift * .3}px, ${fall}px) rotate(${spin}deg)`, opacity: parent === hero ? .5 : 0 }
+  ], { duration: 1200 + fall * 6, easing: 'linear' }).onfinish = () => leaf.remove();
+}
+function dropFromTree() {
+  if (!heroVisible) return;
+  const box = canopy[Math.floor(Math.random() * canopy.length)].getBoundingClientRect();
+  const origin = hero.getBoundingClientRect();
+  const y = box.top - origin.top + box.height * .7;
+  dropLeaf(hero, box.left - origin.left + Math.random() * box.width, y, hero.offsetHeight - y + 30);
+}
+function throttled(gap, fn) {
+  const now = performance.now();
+  if (now - lastLeaf < gap) return;
+  lastLeaf = now;
+  fn();
+}
+setInterval(dropFromTree, 1400);
+addEventListener('scroll', () => throttled(90, dropFromTree), { passive: true });
+addEventListener('pointermove', e => throttled(110, () => dropLeaf(document.body, e.clientX, e.clientY, 140 + Math.random() * 120)));
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
