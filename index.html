@@ -48,9 +48,9 @@ p, dd { text-wrap: pretty; }
 /* Nav */
 .nav { position: sticky; top: 0; z-index: 10; background: var(--leaf); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; }
-.brand { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
 .mark { width: 2rem; height: 2.1rem; background: var(--bark); -webkit-mask: url(img/copal_tree.svg) center / contain no-repeat; mask: url(img/copal_tree.svg) center / contain no-repeat; }
-.nav nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
 .nav nav a { text-decoration: none; font-weight: 500; }
 .nav nav a:hover, .nav nav .nav-cta { text-decoration: underline; text-decoration-thickness: 2px; }
 .lang { display: flex; }
@@ -80,9 +80,15 @@ h1 { white-space: pre-line; font-size: clamp(2.6rem, 5.4vw, 4.75rem); font-weigh
 dt { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; }
 dd, .steps p { color: var(--bark-soft); max-width: 42ch; }
 
+/* Projects */
+.projects { background: var(--leaf); }
+.projects ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.projects h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -.02em; margin-block: .5rem .9rem; }
+.projects li p { max-width: 42ch; }
+.projects .kind { font-weight: 600; color: #4C5718; }
+
 /* Process */
-#proceso, #equipo { scroll-margin-top: 3rem; }
-.process { padding-top: 0; }
+#equipo { scroll-margin-top: 3rem; }
 .steps { counter-reset: s; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .steps li { counter-increment: s; }
 .steps h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; }
@@ -135,7 +141,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-
   .nav nav.open { display: flex; }
   .nav nav a { padding-block: .7rem; font-size: 1.25rem; }
   .lang { margin: .5rem 0 0 -.5rem; }
-  .hero .wrap, .group, .about .wrap, .contact .wrap { grid-template-columns: 1fr; }
+  .hero .wrap, .group, .projects ul, .about .wrap, .contact .wrap { grid-template-columns: 1fr; }
   .hero .wrap { gap: 0; min-height: 0; }
   .hero-text { padding-block: 2.5rem 1.5rem; }
   .tree { width: 65%; margin-inline: auto; }
@@ -162,6 +168,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menú</button>
     <nav id="menu">
       <a href="#servicios" data-i18n="nav_services">Servicios</a>
+      <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
       <a href="#proceso" data-i18n="nav_process">Proceso</a>
       <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
       <a href="#equipo" data-i18n="nav_team">Equipo</a>
@@ -269,6 +276,30 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; border-
         </dl>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="proyectos" class="projects">
+  <div class="wrap">
+    <h2 data-i18n="projects_h2">Proyectos</h2>
+    <ul>
+      <li>
+        <p class="kind" data-i18n="project1_kind">Sector salud</p>
+        <h3 data-i18n="project1">Capacitación interactiva para eventos</h3>
+        <p data-i18n="project1_desc">Plataforma para que cientos de participantes aprendan y compitan al mismo tiempo en un evento presencial, incluso sin internet.</p>
+      </li>
+      <li>
+        <p class="kind" data-i18n="project2_kind">Sector salud</p>
+        <h3 data-i18n="project2">Realidad aumentada desde el celular</h3>
+        <p data-i18n="project2_desc">Modelos médicos en 3D que aparecen al apuntar la cámara a una imagen impresa. Se abre en el navegador, sin instalar nada.</p>
+      </li>
+      <li>
+        <p class="kind" data-i18n="project3_kind">Producto propio, en desarrollo</p>
+        <h3 data-i18n="project3">Copal Eventos</h3>
+        <p data-i18n="project3_desc">Invitaciones, confirmación de asistencia y acceso con código QR para eventos.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -497,7 +528,18 @@ const en = {
     "opt_advice": "Technology consulting",
     "svc_security": "Cybersecurity",
     "svc_security_desc": "Security audits and data protection policies.",
-    "opt_security": "Cybersecurity"
+    "opt_security": "Cybersecurity",
+    "nav_projects": "Projects",
+    "projects_h2": "Projects",
+    "project1_kind": "Healthcare",
+    "project1": "Interactive training for live events",
+    "project1_desc": "A platform where hundreds of participants learn and compete at the same time during a live event, even without internet.",
+    "project2_kind": "Healthcare",
+    "project2": "Augmented reality on your phone",
+    "project2_desc": "3D medical models that appear when you point the camera at a printed image. It opens in the browser, with nothing to install.",
+    "project3_kind": "Our own product, in development",
+    "project3": "Copal Eventos",
+    "project3_desc": "Invitations, RSVPs and QR code entry for events."
   };
 const strings = {
   es: { title: document.title, sending: 'Enviando...' },
