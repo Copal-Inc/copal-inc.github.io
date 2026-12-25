@@ -33,10 +33,11 @@ website/
 
 1. **Hero**: promesa principal y árbol
 2. **Servicios**: Transformación digital, Desarrollo, Consultoría
-3. **Proceso**: 5 pasos
-4. **Nosotros**: origen del nombre
-5. **Equipo**
-6. **Contacto**: formulario y datos
+3. **Proyectos**: casos sin nombre de cliente ni enlaces
+4. **Proceso**: 5 pasos
+5. **Nosotros**: origen del nombre
+6. **Equipo**
+7. **Contacto**: formulario y datos
 
 ---
 
